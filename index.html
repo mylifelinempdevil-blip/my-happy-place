@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Happy Place - For Prerana ❤️</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: #111;
+            color: #fff;
+        }
+
+        /* Entrance Screen */
+        #entrance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f0e6 0%, #e6dcc8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        #entrance.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .museum-arch {
+            background: #fff;
+            padding: 40px 60px;
+            border: 8px solid #d4c4a8;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .museum-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #3a2e25;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .museum-subtitle {
+            font-size: 1.1rem;
+            color: #7a6a58;
+            margin-bottom: 30px;
+        }
+
+        .enter-btn {
+            background: #8c5a3c;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 5px 15px rgba(140, 90, 60, 0.3);
+        }
+
+        .enter-btn:hover {
+            background: #6e452c;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Instructions & Controls */
+        #controls-ui {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #ff1e46;
+            transform: scale(1.05);
+        }
+
+        /* Proposal Modal */
+        #proposal-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 80;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        #proposal-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .proposal-card {
+            background: #fff9f2;
+            padding: 40px 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 480px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            border: 4px solid #ffd6e0;
+            position: relative;
+        }
+
+        .cute-cat {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .proposal-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .plead-text {
+            font-size: 0.95rem;
+            color: #d9534f;
+            min-height: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        #yes-btn {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        #no-btn {
+            background: #e0e0e0;
+            color: #555;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        /* Final Celebration & Sorry Screen */
+        #final-screen {
+            display: none;
+        }
+
+        .forever-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #e63946;
+            margin-bottom: 10px;
+        }
+
+        .names-text {
+            font-size: 1.3rem;
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .sorry-box {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            font-size: 1.4rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+    <!-- Three.js Library -->
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+
+    <!-- 1. Entrance Door Screen -->
+    <div id="entrance">
+        <div class="museum-arch">
+            <h1 class="museum-title">My Happy Place</h1>
+            <p class="museum-subtitle">Specially curated for Prerana ❤️ by Abhi</p>
+            <button class="enter-btn" onclick="enterMuseum()">Open Doors 🚪</button>
+        </div>
+    </div>
+
+    <!-- 2. 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- 3. Navigation Controls -->
+    <div id="controls-ui" style="display: none;">
+        <span style="font-size: 0.9rem;">Drag to look around •</span>
+        <button class="nav-btn" id="next-stop-btn" onclick="moveNext()">Walk Forward ➡️</button>
+    </div>
+
+    <!-- 4. Proposal & Ending Modal -->
+    <div id="proposal-modal">
+        <div class="proposal-card">
+            <div id="question-screen">
+                <div class="cute-cat">🐱💍</div>
+                <h2 class="proposal-text">Will you marry me? 🥺❤️</h2>
+                <p class="plead-text" id="plead-msg">Prerana, you are my happy place...</p>
+                <div class="btn-group">
+                    <button id="yes-btn" onclick="acceptProposal()">Yes</button>
+                    <button id="no-btn" onclick="rejectProposal()">No</button>
+                </div>
+            </div>
+
+            <div id="final-screen">
+                <div class="cute-cat">😻💖</div>
+                <h2 class="forever-text">Forever starts now ❤️</h2>
+                <p class="names-text">Abhi & Prerana</p>
+                <div class="sorry-box">
+                    Sorry 🥺❤️
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let scene, camera, renderer;
+        let currentStop = 0;
+        let targetZ = 14;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let cameraRotationY = 0;
+
+        // Camera stops along the hallway
+        const stops = [
+            { z: 14, label: "Walk Forward ➡️" },
+            { z: 6,  label: "Next Memory ➡️" },
+            { z: -2, label: "Next Memory ➡️" },
+            { z: -10, label: "See Surprise ❤️" }
+        ];
+
+        function init3D() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+            scene.fog = new THREE.Fog(0x1a1a1a, 10, 35);
+
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 2.2, 14);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambientLight);
+
+            const pointLight1 = new THREE.PointLight(0xfff0dd, 0.8, 25);
+            pointLight1.position.set(0, 6, 8);
+            scene.add(pointLight1);
+
+            const pointLight2 = new THREE.PointLight(0xfff0dd, 0.8, 25);
+            pointLight2.position.set(0, 6, -6);
